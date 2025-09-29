@@ -1,3 +1,5 @@
+
+
 import argparse
 import re
 from collections import defaultdict
@@ -94,7 +96,8 @@ def merge_requirements(file_paths: List[str], output_path: str) -> None:
     write_merged_requirements(output_path, merged_requirements)
 
 
-if __name__ == '__main__':
+def main():
+    """The main entry point of the script."""
     parser = argparse.ArgumentParser(description='Merge multiple requirements.txt files.')
     parser.add_argument('files', nargs='+', help='List of requirements.txt files to merge.')
     parser.add_argument('-o', '--output', default='merged_requirements.txt', help='Output file name.')
@@ -102,3 +105,7 @@ if __name__ == '__main__':
 
     merge_requirements(args.files, args.output)
     print(f"Successfully merged requirements into {args.output}")
+
+
+if __name__ == '__main__':
+    main()
